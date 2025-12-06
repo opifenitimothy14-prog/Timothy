@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Ushindi Suggestion Portal</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Ushindi Suggestion Portal - A modern platform for students and staff to share their ideas and feedback.">
+  <link rel="icon" href="schoolbadge.png" type="image/png">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Poppins", sans-serif;
+      scroll-behavior: smooth;
+    }
+
+    /* ==== Animated Background ==== */
+    body {
+      min-height: 100vh;
+      overflow-x: hidden;
+      background: linear-gradient(135deg, #6a11cb, #2575fc, #00c6ff);
+      background-size: 300% 300%;
+      animation: gradientShift 10s ease infinite;
+      color: #fff;
+      text-align: center;
+      padding-top: 150px;
+      position: relative;
+    }
+
+    @keyframes gradientShift {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    /* ==== Floating Circles ==== */
+    .circle {
+      position: absolute;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.1);
+      animation: float 10s ease-in-out infinite;
+      filter: blur(1px);
+      z-index: 0;
+    }
+
+    .circle:nth-child(1) {
+      width: 250px;
+      height: 250px;
+      top: 8%;
+      left: 8%;
+      animation-delay: 0s;
+    }
+
+    .circle:nth-child(2) {
+      width: 350px;
+      height: 350px;
+      bottom: 10%;
+      right: 10%;
+      animation-delay: 3s;
+    }
+
+    .circle:nth-child(3) {
+      width: 200px;
+      height: 200px;
+      bottom: 20%;
+      left: 15%;
+      background: rgba(255, 255, 255, 0.08);
+      animation-delay: 1.5s;
+    }
+
+    .circle:nth-child(4) {
+      width: 300px;
+      height: 300px;
+      top: 20%;
+      right: 20%;
+      background: rgba(255, 255, 255, 0.12);
+      animation-delay: 4.5s;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0) scale(1); }
+      50% { transform: translateY(-25px) scale(1.05); }
+    }
+
+    /* ==== Sticky Header ==== */
+    header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(12px);
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.25);
+      z-index: 1000;
+      padding: 10px 0 8px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 5px;
+      transition: all 0.3s ease;
+    }
+
+    header.shrink {
+      background: rgba(255, 255, 255, 0.15);
+      padding: 6px 0;
+    }
+
+    .header-top {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      z-index: 2;
+    }
+
+    .logo {
+      width: 80px;
+      height: auto;
+      transition: all 0.3s ease;
+    }
+
+    header.shrink .logo {
+      width: 60px;
+    }
+
+    .school-name {
+      font-size: 1.5rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: #fff;
+      text-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+      transition: all 0.3s ease;
+    }
+
+    header.shrink .school-name {
+      font-size: 1.2rem;
+      opacity: 0.9;
+    }
+
+    .header-info {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 5px;
+    }
+
+    /* ==== Clock ==== */
+    .clock {
+      font-size: 1.2rem;
+      letter-spacing: 1px;
+      background: rgba(255, 255, 255, 0.15);
+      padding: 4px 14px;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(255, 255, 255, 0.2);
+    }
+
+    /* ==== Quote ==== */
+    .quote {
+      font-size: 0.95rem;
+      font-style: italic;
+      opacity: 0.9;
+      max-width: 90%;
+      background: rgba(255, 255, 255, 0.1);
+      padding: 6px 15px;
+      border-radius: 8px;
+      line-height: 1.5;
+      transition: opacity 0.5s ease;
+    }
+
+    /* ==== Main Container ==== */
+    .container {
+      position: relative;
+      z-index: 2;
+      background: rgba(255, 255, 255, 0.12);
+      backdrop-filter: blur(12px);
+      padding: 40px 50px;
+      border-radius: 25px;
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+      width: 90%;
+      max-width: 500px;
+      margin: 50px auto;
+      animation: fadeIn 0.8s ease;
+      margin-top: 70px;
+    }
+
+    .container:hover {
+      box-shadow: 0 0 40px rgba(255, 255, 255, 0.25);
+      transform: translateY(-5px);
+      transition: all 0.4s ease;
+    }
+
+    h1 {
+      font-size: 2rem;
+      margin-bottom: 10px;
+    }
+
+    p {
+      font-size: 1rem;
+      margin-bottom: 25px;
+      opacity: 0.9;
+    }
+
+    .btn-container {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 15px;
+    }
+
+    .btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 14px;
+      border-radius: 12px;
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: #fff;
+      text-decoration: none;
+      transition: all 0.3s ease;
+      box-shadow: 0 5px 20px rgba(0, 0, 0, 0.25);
+    }
+
+    .btn i {
+      font-size: 1.3rem;
+    }
+
+    .staff {
+      background: linear-gradient(135deg, #ff4081, #ff9100);
+    }
+
+    .staff:hover {
+      background: linear-gradient(135deg, #ff6fae, #ffb347);
+      transform: translateY(-3px);
+    }
+
+    .student {
+      background: linear-gradient(135deg, #00c6ff, #0072ff);
+    }
+
+    .student:hover {
+      background: linear-gradient(135deg, #4facfe, #00f2fe);
+      transform: translateY(-3px);
+    }
+
+    footer {
+      margin-top: 25px;
+      font-size: 0.9rem;
+      opacity: 0.8;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (max-width: 600px) {
+      .logo { width: 60px; }
+      .school-name { font-size: 1.1rem; }
+      .clock { font-size: 1rem; }
+      .quote { font-size: 0.85rem; padding: 5px 10px; }
+      body { padding-top: 140px; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Background Animated Circles -->
+  <div class="circle"></div>
+  <div class="circle"></div>
+  <div class="circle"></div>
+  <div class="circle"></div>
+
+  <!-- Header -->
+  <header id="header">
+    <div class="header-top">
+      <img src="schoolbadge.png" alt="Ushindi School Logo" class="logo">
+      <span class="school-name">Ushindi School</span>
+    </div>
+
+    <div class="header-info">
+      <div class="clock" id="clock">--:--:--</div>
+      <div class="quote" id="quote">"Welcome to Ushindi — where ideas inspire change."</div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <div class="container">
+    <h1><i class="fas fa-lightbulb"></i> Ushindi Suggestion Portal</h1>
+    <p>Select your category to continue</p>
+
+    <div class="btn-container">
+      <a href="password.html" class="btn staff"><i class="fas fa-user-shield"></i> Staff Login</a>
+      <a href="students/login.html" class="btn student"><i class="fas fa-users"></i> Student Portal</a>
+    </div>
+
+    <footer>Designed by Ushindi ICT Club © 2025 | by opifeni timothy</footer>
+  </div>
+
+  <!-- Scripts -->
+  <script>
+    // Shrink Header on Scroll
+    const header = document.getElementById("header");
+    window.addEventListener("scroll", () => {
+      header.classList.toggle("shrink", window.scrollY > 60);
+    });
+
+    // Digital Clock
+    function updateClock() {
+      const now = new Date();
+      const h = String(now.getHours()).padStart(2, '0');
+      const m = String(now.getMinutes()).padStart(2, '0');
+      const s = String(now.getSeconds()).padStart(2, '0');
+      document.getElementById("clock").textContent = `${h}:${m}:${s}`;
+    }
+    setInterval(updateClock, 1000);
+    updateClock();
+
+    // Quotes Rotator
+    const quotes = [
+      '"Believe in yourself — you are capable of greatness."',
+      '"Small ideas can make the biggest difference."',
+      '"Innovation starts with a simple thought — share yours!"',
+      '"Ushindi: Together we rise through creativity and unity."',
+      '"The best way to predict the future is to create it."',
+      '"Every voice matters — your idea could spark a change."'
+    ];
+
+    let quoteIndex = 0;
+    const quoteElement = document.getElementById("quote");
+
+    function changeQuote() {
+      quoteIndex = (quoteIndex + 1) % quotes.length;
+      quoteElement.style.opacity = 0;
+      setTimeout(() => {
+        quoteElement.textContent = quotes[quoteIndex];
+        quoteElement.style.opacity = 1;
+      }, 500);
+    }
+
+    setInterval(changeQuote, 7000);
+  </script>
+</body>
+</html>
